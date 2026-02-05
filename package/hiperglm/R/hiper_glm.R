@@ -1,25 +1,28 @@
-#' Fit a High-Performance GLM
-#'
-#' @param design Design matrix
-#' @param outcome Outcome vector
-#' @param ... Additional arguments
-#'
-#' @return An object of class 'hiperglm'
-#' @export
-#'
-#' @examples
-#' # hiper_glm(X, y)
-hiper_glm <- function(design, outcome, ...) {
-  warning("hiper_glm() is not yet implemented")
+hiper_glm <- function(design, outcome, method = "pseudo_inverse", ...) {
   
-  # Placeholder return
+  coefficients <- if (method == "pseudo_inverse") {
+    fit_via_pseudo_inverse(design, outcome)
+  } else if (method == "bfgs") {
+    fit_via_bfgs(design, outcome, ...)
+  } else {
+    stop("Unknown method: ", method)
+  }
+  
   structure(
     list(
-      coefficients = NULL,
+      coefficients = coefficients,
       vcov = NULL,
       design = design,
       outcome = outcome
     ),
     class = "hiperglm"
   )
+}
+
+fit_via_pseudo_inverse <- function(design, outcome) {
+  stop("Not yet implemented")
+}
+
+fit_via_bfgs <- function(design, outcome, ...) {
+  stop("Not yet implemented")
 }
