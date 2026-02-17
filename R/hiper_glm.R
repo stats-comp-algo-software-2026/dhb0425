@@ -2,7 +2,7 @@ hiper_glm <- function(design, outcome, method = "pseudo_inverse") {
     coefficients <- if (method == "pseudo_inverse") {
     fit_via_pseudo_inverse(design, outcome)
   } else if (method == "bfgs") {
-    fit_via_bfgs(design, outcome, ...)
+    fit_via_bfgs(design, outcome)
   } else {
     stop("bfgs or pseudo_inverse please!")
   }
@@ -43,6 +43,12 @@ fit_via_bfgs <- function(design, outcome, ...) {
     gr = function(beta) -gradient_linear(beta, design, outcome),
     method = "BFGS"
   )
+  
+  if (result$convergence != 0) {
+    warning("BFGS optimization did not converge. Convergence code: ", 
+            result$convergence, 
+            if (!is.null(result$message)) paste(". Message:", result$message) else "")
+  }
   
   return(result$par)
 }
