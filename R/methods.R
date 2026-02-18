@@ -6,7 +6,6 @@
 #' @return Coefficient vector
 #' @export
 coef.hiperglm <- function(object, ...) {
-  warning("coef.hiperglm() is not yet implemented")
   return(object$coefficients)
 }
 
@@ -18,7 +17,6 @@ coef.hiperglm <- function(object, ...) {
 #' @return Variance-covariance matrix
 #' @export
 vcov.hiperglm <- function(object, ...) {
-  warning("vcov.hiperglm() is not yet implemented")
   return(object$vcov)
 }
 
@@ -29,8 +27,10 @@ vcov.hiperglm <- function(object, ...) {
 #'
 #' @return Invisibly returns the object
 #' @export
-print.hiperglm <- function(x, ...) {
-  warning("print.hiperglm() is not yet implemented")
-  cat("High-Performance GLM (not yet implemented)\n")
-  invisible(x)
+print.hiperglm <- function(object, ...) {
+  cat("High-Performance GLM Model\n")
+  cat("Method:", object$method, "\n\n")
+  cat("Coefficients:\n")
+  print(object$coefficients)
+  invisible(object)
 }
