@@ -29,6 +29,7 @@ vcov.hiperglm <- function(object, ...) {
 #' @export
 print.hiperglm <- function(object, ...) {
   cat("High-Performance GLM Model\n")
+  cat("Model:", object$model, "\n")
   cat("Method:", object$method, "\n\n")
   cat("Coefficients:\n")
   print(object$coefficients)
