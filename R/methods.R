@@ -27,11 +27,15 @@ vcov.hiperglm <- function(object, ...) {
 #'
 #' @return Invisibly returns the object
 #' @export
-print.hiperglm <- function(object, ...) {
+print.hiperglm <- function(x, ...) {
   cat("High-Performance GLM Model\n")
-  cat("Model:", object$model, "\n")
-  cat("Method:", object$method, "\n\n")
-  cat("Coefficients:\n")
-  print(object$coefficients)
-  invisible(object)
+  if (!is.null(x$model)) {
+    cat("Model:", x$model, "\n")
+  }
+  if (!is.null(x$mle_solver)) {
+    cat("Solver:", x$mle_solver, "\n")
+  }
+  cat("\nCoefficients:\n")
+  print(x$coefficients)
+  invisible(x)
 }
