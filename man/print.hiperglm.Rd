@@ -4,12 +4,12 @@
 \alias{print.hiperglm}
 \title{Print Method for hiperglm Objects}
 \usage{
-\method{print}{hiperglm}(x, ...)
+\method{print}{hiperglm}(object, ...)
 }
 \arguments{
-\item{x}{A hiperglm object}
-
 \item{...}{Additional arguments}
+
+\item{x}{A hiperglm object}
 }
 \value{
 Invisibly returns the object
